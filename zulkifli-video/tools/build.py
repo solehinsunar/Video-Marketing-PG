@@ -327,6 +327,11 @@ sfx_html.append(f'      <audio id="sfx-riser" class="clip" src="assets/sfx/riser
 # ----------------------------------------------------------------------------
 # Root
 # ----------------------------------------------------------------------------
+# Warm "Natural Portrait" grade (skin-soft), chosen with grade-compare; applied by the HyperFrames runtime.
+GRADE = {"preset": "skin-soft", "intensity": 0.68, "adjust": {"exposure": 0.04, "contrast": 0.05, "highlights": -0.08,
+         "shadows": 0.08, "temperature": 0.16, "tint": 0.02, "vibrance": 0.05}, "details": {"vignette": 0.04}}
+GRADE_ATTR = html.escape(json.dumps(GRADE, separators=(",", ":")), quote=True)
+
 hosts = "\n".join(
     f'      <div id="{c["id"]}" data-composition-id="{c["id"]}" data-composition-src="compositions/{c["id"]}.html" '
     f'data-start="{c["start"]}" data-duration="{c["dur"]}" data-track-index="2" data-track-kind="graphics" '
@@ -367,7 +372,7 @@ index = f"""<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="{W}" data-height="{H}">
       <div id="cam">
-        <video id="talk" class="clip" src="assets/talk.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" muted playsinline></video>
+        <video id="talk" class="clip" src="assets/talk.mp4" data-color-grading="{GRADE_ATTR}" data-start="0" data-duration="{DUR}" data-track-index="0" muted playsinline></video>
       </div>
       <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="{DUR}" data-track-index="5" data-volume="1"></audio>
 {chr(10).join(sfx_html)}

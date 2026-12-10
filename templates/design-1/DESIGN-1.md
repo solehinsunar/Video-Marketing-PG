@@ -16,16 +16,21 @@ edit the new talking-head video exactly this way.
 4. **Voice.** `tools/level.sh` (highpass 75 Hz, light denoise, two-stage compression, fixed gain to
    -14 LUFS, limiter at about -1.5 dBTP), then `tools/duck_pauses.py` (-15 dB in pauses only). Target: LRA under 3 LU, and
    soft sentence endings within about 1 dB of the sentence body.
-5. **Compose in HyperFrames** (1080x1920, 30 fps): `index.html` = footage in a `#cam` wrapper + voice +
+5. **Colour: Warm Natural** (the user's chosen look). Apply `grade-warm-natural.json` to the footage `<video>`:
+   `npx hyperframes media-treatment --project . --file index.html --selector '#talk' --grading "$(cat grade-warm-natural.json)" --apply`
+   (or `data-color-grading` from `tools/build.py`, which writes it on every rebuild). Check with `grade-compare`
+   on one frame: skin warm but natural, nothing clipped. Different lighting can need a small temperature change (0.10 to 0.18).
+6. **Compose in HyperFrames** (1080x1920, 30 fps): `index.html` = footage in a `#cam` wrapper + voice +
    SFX + one sub-composition per beat + one captions composition.
-6. **Draft preview first** (`render -q draft`), never the final until the user approves. Final:
+7. **Draft preview first** (`render -q draft`), never the final until the user approves. Final:
    `render -q delivery`.
-7. **Cover** (`cover.html` + `tools/shot.js`): a smiling frame, title above the head.
+8. **Cover** (`cover.html` + `tools/shot.js`): a smiling frame taken from the graded render (so the cover is warm too), title above the head.
 
 ## Look
 
 | Item | Value |
 | --- | --- |
+| Colour grade | **Warm Natural**: `skin-soft` 0.68, temperature +0.16, shadows +0.08, highlights -0.08, vibrance +0.05, vignette 0.04 (`grade-warm-natural.json`, before/after in `warm-natural-before-after.png`) |
 | Font | Montserrat 700/800/900, uppercase for titles and captions |
 | Colours | gold `#F7BE2F` (accent word), red `#E3262D` (warnings, "PERCUMA"), white text, panel `rgba(10,16,18,.84)` |
 | Graphics zone | top band y 300 to 550 px (the wall above the head); the face is never covered |
