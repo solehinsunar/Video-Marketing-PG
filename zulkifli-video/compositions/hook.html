@@ -15,8 +15,8 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo('#hook-k', {opacity:0, y:-30}, {opacity:1, y:0, duration:0.4, ease:'expo.out'}, 0.1);
-    tl.fromTo('#hook-t', {opacity:0, filter:'blur(10px)', scale:1.08}, {opacity:1, filter:'blur(0px)', scale:1, duration:0.5, ease:'expo.out'}, 0.15);
+    tl.set('#hook-k', {opacity:1}, 0);
+    tl.set('#hook-t', {opacity:1}, 0);  // on screen from frame 0: it is the thumbnail
     tl.to(['#hook-k','#hook-t'], {opacity:0, filter:'blur(8px)', duration:0.2, ease:'power3.in'}, 4.85);
 
     window.__timelines["hook"] = tl;

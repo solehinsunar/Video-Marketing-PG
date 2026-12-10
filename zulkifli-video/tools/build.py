@@ -65,8 +65,8 @@ def enter_exit(sel, dur, t_in=0.0, kind="up", exit_pad=0.3):
 ch("hook", 0, 5.1, "",
    """<div class="zone"><div id="hook-k" class="kicker pill">Kisah Seorang Pesara</div>
       <div id="hook-t" class="big" style="margin-top:22px;font-size:68px">Tukar Simpanan<br/>ke <span class="gold">Emas?</span></div></div>""",
-   "tl.fromTo('#hook-k', {opacity:0, y:-30}, {opacity:1, y:0, duration:0.4, ease:'expo.out'}, 0.1);\n"
-   "    tl.fromTo('#hook-t', {opacity:0, filter:'blur(10px)', scale:1.08}, {opacity:1, filter:'blur(0px)', scale:1, duration:0.5, ease:'expo.out'}, 0.15);\n"
+   "tl.set('#hook-k', {opacity:1}, 0);\n"
+   "    tl.set('#hook-t', {opacity:1}, 0);  // on screen from frame 0: it is the thumbnail\n"
    "    tl.to(['#hook-k','#hook-t'], {opacity:0, filter:'blur(8px)', duration:0.2, ease:'power3.in'}, 4.85);\n")
 
 ch("money", 5.1, 9.6, "",
