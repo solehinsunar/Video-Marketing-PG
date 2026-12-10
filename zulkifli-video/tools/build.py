@@ -4,7 +4,26 @@ import json, os, html
 
 P = "/home/user/Video-Marketing-PG/zulkifli-video"
 os.makedirs(f"{P}/compositions", exist_ok=True)
-DUR = 84.99
+OLD_DUR = 84.99
+# Graphics were timed on the first cut; R() maps a time on that cut to the current cut
+# through the source timeline, so every card stays on the word it was placed on.
+_OLD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "keep_old.json")))
+_NEW = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "keep.json")))
+def _offs(k):
+    o, c = [], 0.0
+    for a, b in k: o.append(c); c += b - a
+    return o, c
+_OO, _ = _offs(_OLD); _NO, DUR = _offs(_NEW); DUR = round(DUR, 2)
+CUTS = [round(o, 2) for o in _NO[1:]]
+def R(t, end=False):
+    idx = 0
+    for i, o in enumerate(_OO):
+        if (t > o if end else t >= o): idx = i
+    src = _OLD[idx][0] + (t - _OO[idx])
+    for (a, b), o in zip(_NEW, _NO):
+        if a - 1e-6 <= src <= b + 1e-6: return round(o + src - a, 3)
+    best = min(range(len(_NEW)), key=lambda i: min(abs(src - _NEW[i][0]), abs(src - _NEW[i][1])))
+    a, b = _NEW[best]; return round(_NO[best] + min(max(src, a), b) - a, 3)
 W, H = 1080, 1920
 
 FONTS = """
@@ -18,6 +37,7 @@ FONTS = """
 CH = []
 
 def ch(cid, start, end, css, body, js):
+    start, end = (0.0 if start == 0 else R(start)), min(R(end, True), DUR)
     CH.append(dict(id=cid, start=round(start, 2), dur=round(end - start, 2), css=css, body=body, js=js))
 
 COMMON_CSS = """
@@ -189,7 +209,7 @@ ch("quote", 74.35, 78.15, "",
    "    tl.to('#quote-b', {opacity:0, filter:'blur(8px)', duration:0.2, ease:'power3.in'}, 3.55);\n")
 
 # 17. CTA (78.2 -> 84.99)
-ch("cta", 78.2, DUR,
+ch("cta", 78.2, OLD_DUR,
    """    #cta-box { background:var(--panel); border:3px solid var(--gold); border-radius:30px; padding:22px 40px; box-shadow:0 14px 50px rgba(0,0,0,.5); }
     #cta-free { display:inline-block; background:var(--red); color:#fff; font-weight:900; font-size:40px; padding:6px 22px; border-radius:12px; margin-top:12px; }
     #cta-link { font-weight:800; font-size:36px; margin-top:14px; }""",
@@ -224,7 +244,7 @@ for c in CH:
 # Captions
 # ----------------------------------------------------------------------------
 words = json.load(open(f"{P}/transcript.json"))
-SKIP = (59.0, 68.8)  # book card carries the names on screen
+SKIP = (R(59.01), R(68.79, True))  # book card carries the names on screen
 groups, cur = [], []
 for i, w in enumerate(words):
     if SKIP[0] <= w["start"] < SKIP[1]:
@@ -295,14 +315,14 @@ SFX = [
 ]
 sfx_html = []
 for i, (t, f, v) in enumerate(SFX):
-    st = round(t + 1 / 30 - ONSET[f], 3)
+    st = round(R(t) + 1 / 30 - ONSET[f], 3)
     med = 0
     if st < 0: med, st = -st, 0
     sfx_html.append(f'      <audio id="sfx-{i}" class="clip" src="assets/sfx/{f}" data-start="{st}"' +
                     (f' data-media-start="{med:.3f}"' if med else "") +
                     f' data-duration="{DURS[f]-med:.3f}" data-track-index="{6 + (i % 2)}" data-volume="{v}"></audio>')
 # riser into the payoff (Milikilah ILMU at 76.55)
-sfx_html.append(f'      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.mp3" data-start="{76.55-3.472:.3f}" data-duration="3.5" data-track-index="8" data-volume="0.12" data-fade-in="1.5"></audio>')
+sfx_html.append(f'      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.mp3" data-start="{R(76.55)-3.472:.3f}" data-duration="3.5" data-track-index="8" data-volume="0.12" data-fade-in="1.5"></audio>')
 
 # ----------------------------------------------------------------------------
 # Root
@@ -321,6 +341,10 @@ CAM = [
 ]
 cam_js = []
 for t, s, y, inst in CAM:
+    t = 0.0 if t == 0 else R(t)
+    near = [c for c in [0.0] + CUTS if abs(t - c) < 0.4]
+    if inst and near: t = near[0]          # jump cut: switch framing on the cut itself
+    else: inst = False                     # no cut here any more: ease the move
     if inst:
         cam_js.append(f"      tl.set('#cam', {{scale:{s}, y:{y}}}, {t});")
     else:
