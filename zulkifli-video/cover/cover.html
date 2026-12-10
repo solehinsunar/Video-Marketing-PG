@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=block" rel="stylesheet">
+<style>
+  :root { --gold:#F7BE2F; --red:#E3262D; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1080px; height:1920px; overflow:hidden; background:#0b1113; font-family:'Montserrat',sans-serif; }
+  #photo { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; transform:scale(1.06); transform-origin:540px 1000px; }
+  #shade { position:absolute; inset:0; background:
+      linear-gradient(180deg, rgba(6,12,14,.82) 0%, rgba(6,12,14,.55) 22%, rgba(6,12,14,0) 34%),
+      linear-gradient(0deg, rgba(6,12,14,.6) 0%, rgba(6,12,14,0) 18%); }
+  #title { position:absolute; left:60px; right:60px; top:250px; text-align:center; color:#fff; }
+  .kicker { display:inline-block; background:var(--red); color:#fff; font-weight:900; font-size:40px; letter-spacing:.08em;
+            padding:10px 28px; border-radius:14px; transform:rotate(-2deg); box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  .l1 { font-weight:900; font-size:88px; line-height:1; margin-top:22px; text-transform:uppercase;
+        text-shadow:0 6px 24px rgba(0,0,0,.7); -webkit-text-stroke:2px rgba(0,0,0,.35); }
+  .l2 { font-weight:900; font-size:132px; line-height:.95; text-transform:uppercase; color:var(--gold);
+        text-shadow:0 8px 30px rgba(0,0,0,.75), 0 0 2px #7a4f00; }
+  .q  { color:#fff; }
+</style></head>
+<body>
+  <img id="photo" src="face.png">
+  <div id="shade"></div>
+  <div id="title">
+    <div class="kicker">PESARA RM150K</div>
+    <div class="l1">Tukar Semua Ke</div>
+    <div class="l2">Emas<span class="q">?</span></div>
+  </div>
+</body></html>
