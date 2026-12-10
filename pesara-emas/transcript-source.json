@@ -1,0 +1,1148 @@
+[
+ {
+  "start": 3.439999999999996,
+  "end": 25.46,
+  "text": " Bayangkan, selepas bertahun-tahun bekerja, kita akhirnya bersara dan mempunyai simpanan RM150,000. Ini adalah kisah seorang pesara yang memilih untuk menukarkan sebahagian besar simpanannya kepada emas. Kenapa? Sebabnya dia melihat emas ini sebagai salah satu cara untuk menyimpan kekayaan dalam jangka panjang.",
+  "words": [
+   {
+    "w": " Bayangkan,",
+    "s": 3.439999999999996,
+    "e": 4.24
+   },
+   {
+    "w": " selepas",
+    "s": 4.28,
+    "e": 4.68
+   },
+   {
+    "w": " bertahun",
+    "s": 4.68,
+    "e": 5.08
+   },
+   {
+    "w": "-tahun",
+    "s": 5.08,
+    "e": 5.3
+   },
+   {
+    "w": " bekerja,",
+    "s": 5.3,
+    "e": 6.0
+   },
+   {
+    "w": " kita",
+    "s": 6.22,
+    "e": 6.38
+   },
+   {
+    "w": " akhirnya",
+    "s": 6.38,
+    "e": 6.82
+   },
+   {
+    "w": " bersara",
+    "s": 6.82,
+    "e": 7.32
+   },
+   {
+    "w": " dan",
+    "s": 7.32,
+    "e": 7.66
+   },
+   {
+    "w": " mempunyai",
+    "s": 7.66,
+    "e": 8.08
+   },
+   {
+    "w": " simpanan",
+    "s": 8.08,
+    "e": 8.68
+   },
+   {
+    "w": " RM150",
+    "s": 8.68,
+    "e": 9.46
+   },
+   {
+    "w": ",000.",
+    "s": 9.46,
+    "e": 9.88
+   },
+   {
+    "w": " Ini",
+    "s": 10.38,
+    "e": 10.86
+   },
+   {
+    "w": " adalah",
+    "s": 10.86,
+    "e": 11.22
+   },
+   {
+    "w": " kisah",
+    "s": 11.22,
+    "e": 11.56
+   },
+   {
+    "w": " seorang",
+    "s": 11.56,
+    "e": 11.88
+   },
+   {
+    "w": " pesara",
+    "s": 11.88,
+    "e": 12.36
+   },
+   {
+    "w": " yang",
+    "s": 12.36,
+    "e": 12.62
+   },
+   {
+    "w": " memilih",
+    "s": 12.62,
+    "e": 12.98
+   },
+   {
+    "w": " untuk",
+    "s": 12.98,
+    "e": 13.2
+   },
+   {
+    "w": " menukarkan",
+    "s": 13.2,
+    "e": 14.08
+   },
+   {
+    "w": " sebahagian",
+    "s": 14.08,
+    "e": 14.7
+   },
+   {
+    "w": " besar",
+    "s": 14.7,
+    "e": 15.0
+   },
+   {
+    "w": " simpanannya",
+    "s": 15.0,
+    "e": 15.64
+   },
+   {
+    "w": " kepada",
+    "s": 15.64,
+    "e": 15.96
+   },
+   {
+    "w": " emas.",
+    "s": 15.96,
+    "e": 17.4
+   },
+   {
+    "w": " Kenapa?",
+    "s": 18.48,
+    "e": 19.0
+   },
+   {
+    "w": " Sebabnya",
+    "s": 19.84,
+    "e": 20.34
+   },
+   {
+    "w": " dia",
+    "s": 20.34,
+    "e": 20.52
+   },
+   {
+    "w": " melihat",
+    "s": 20.52,
+    "e": 20.86
+   },
+   {
+    "w": " emas",
+    "s": 20.86,
+    "e": 21.24
+   },
+   {
+    "w": " ini",
+    "s": 21.24,
+    "e": 21.38
+   },
+   {
+    "w": " sebagai",
+    "s": 21.38,
+    "e": 21.7
+   },
+   {
+    "w": " salah",
+    "s": 21.7,
+    "e": 21.94
+   },
+   {
+    "w": " satu",
+    "s": 21.94,
+    "e": 22.2
+   },
+   {
+    "w": " cara",
+    "s": 22.2,
+    "e": 22.6
+   },
+   {
+    "w": " untuk",
+    "s": 22.6,
+    "e": 22.9
+   },
+   {
+    "w": " menyimpan",
+    "s": 22.9,
+    "e": 23.38
+   },
+   {
+    "w": " kekayaan",
+    "s": 23.38,
+    "e": 23.86
+   },
+   {
+    "w": " dalam",
+    "s": 23.86,
+    "e": 24.3
+   },
+   {
+    "w": " jangka",
+    "s": 24.3,
+    "e": 24.56
+   },
+   {
+    "w": " panjang.",
+    "s": 24.56,
+    "e": 25.46
+   }
+  ]
+ },
+ {
+  "start": 28.62,
+  "end": 46.48,
+  "text": " Tetapi di sinilah pentingnya ilmu. Orang yang faham dan tahu harga emas, orang yang faham emas tahu harga emas boleh naik dan turun. Bila harga turun, dia tak semestinya panik. Bila harga naik, dia juga tak semestinya terburu-buru untuk jual.",
+  "words": [
+   {
+    "w": " Tetapi",
+    "s": 28.62,
+    "e": 29.14
+   },
+   {
+    "w": " di",
+    "s": 29.14,
+    "e": 29.36
+   },
+   {
+    "w": " sinilah",
+    "s": 29.36,
+    "e": 29.62
+   },
+   {
+    "w": " pentingnya",
+    "s": 29.62,
+    "e": 30.06
+   },
+   {
+    "w": " ilmu.",
+    "s": 30.06,
+    "e": 32.64
+   },
+   {
+    "w": " Orang",
+    "s": 33.88,
+    "e": 33.94
+   },
+   {
+    "w": " yang",
+    "s": 33.94,
+    "e": 34.1
+   },
+   {
+    "w": " faham",
+    "s": 34.1,
+    "e": 34.76
+   },
+   {
+    "w": " dan",
+    "s": 34.76,
+    "e": 35.22
+   },
+   {
+    "w": " tahu",
+    "s": 35.22,
+    "e": 35.62
+   },
+   {
+    "w": " harga",
+    "s": 35.62,
+    "e": 35.92
+   },
+   {
+    "w": " emas,",
+    "s": 35.92,
+    "e": 36.78
+   },
+   {
+    "w": " orang",
+    "s": 37.52,
+    "e": 37.62
+   },
+   {
+    "w": " yang",
+    "s": 37.62,
+    "e": 37.84
+   },
+   {
+    "w": " faham",
+    "s": 37.84,
+    "e": 38.12
+   },
+   {
+    "w": " emas",
+    "s": 38.12,
+    "e": 38.48
+   },
+   {
+    "w": " tahu",
+    "s": 38.48,
+    "e": 38.7
+   },
+   {
+    "w": " harga",
+    "s": 38.7,
+    "e": 39.04
+   },
+   {
+    "w": " emas",
+    "s": 39.04,
+    "e": 39.32
+   },
+   {
+    "w": " boleh",
+    "s": 39.32,
+    "e": 39.52
+   },
+   {
+    "w": " naik",
+    "s": 39.52,
+    "e": 39.76
+   },
+   {
+    "w": " dan",
+    "s": 39.76,
+    "e": 39.96
+   },
+   {
+    "w": " turun.",
+    "s": 39.96,
+    "e": 40.58
+   },
+   {
+    "w": " Bila",
+    "s": 40.78,
+    "e": 40.94
+   },
+   {
+    "w": " harga",
+    "s": 40.94,
+    "e": 41.18
+   },
+   {
+    "w": " turun,",
+    "s": 41.18,
+    "e": 41.76
+   },
+   {
+    "w": " dia",
+    "s": 41.96,
+    "e": 42.04
+   },
+   {
+    "w": " tak",
+    "s": 42.04,
+    "e": 42.26
+   },
+   {
+    "w": " semestinya",
+    "s": 42.26,
+    "e": 42.62
+   },
+   {
+    "w": " panik.",
+    "s": 42.62,
+    "e": 43.1
+   },
+   {
+    "w": " Bila",
+    "s": 43.3,
+    "e": 43.48
+   },
+   {
+    "w": " harga",
+    "s": 43.48,
+    "e": 43.72
+   },
+   {
+    "w": " naik,",
+    "s": 43.72,
+    "e": 44.14
+   },
+   {
+    "w": " dia",
+    "s": 44.18,
+    "e": 44.42
+   },
+   {
+    "w": " juga",
+    "s": 44.42,
+    "e": 44.68
+   },
+   {
+    "w": " tak",
+    "s": 44.68,
+    "e": 44.88
+   },
+   {
+    "w": " semestinya",
+    "s": 44.88,
+    "e": 45.3
+   },
+   {
+    "w": " terburu",
+    "s": 45.3,
+    "e": 45.68
+   },
+   {
+    "w": "-buru",
+    "s": 45.68,
+    "e": 45.84
+   },
+   {
+    "w": " untuk",
+    "s": 45.84,
+    "e": 46.06
+   },
+   {
+    "w": " jual.",
+    "s": 46.06,
+    "e": 46.48
+   }
+  ]
+ },
+ {
+  "start": 46.48,
+  "end": 58.42,
+  "text": " Dia faham tujuan asal dia membeli emas. Bukan untuk mengejar keuntungan dalam masa singkat, tetapi untuk membelbagaikan simpanan dan menjaga nilai kekayaan dan juga simpanan dalam jangka panjang.",
+  "words": [
+   {
+    "w": " Dia",
+    "s": 46.48,
+    "e": 47.12
+   },
+   {
+    "w": " faham",
+    "s": 47.12,
+    "e": 47.48
+   },
+   {
+    "w": " tujuan",
+    "s": 47.48,
+    "e": 47.84
+   },
+   {
+    "w": " asal",
+    "s": 47.84,
+    "e": 48.28
+   },
+   {
+    "w": " dia",
+    "s": 48.28,
+    "e": 48.46
+   },
+   {
+    "w": " membeli",
+    "s": 48.46,
+    "e": 48.64
+   },
+   {
+    "w": " emas.",
+    "s": 48.64,
+    "e": 49.66
+   },
+   {
+    "w": " Bukan",
+    "s": 49.96,
+    "e": 50.2
+   },
+   {
+    "w": " untuk",
+    "s": 50.2,
+    "e": 50.42
+   },
+   {
+    "w": " mengejar",
+    "s": 50.42,
+    "e": 50.74
+   },
+   {
+    "w": " keuntungan",
+    "s": 50.74,
+    "e": 51.48
+   },
+   {
+    "w": " dalam",
+    "s": 51.48,
+    "e": 51.7
+   },
+   {
+    "w": " masa",
+    "s": 51.7,
+    "e": 51.88
+   },
+   {
+    "w": " singkat,",
+    "s": 51.88,
+    "e": 52.46
+   },
+   {
+    "w": " tetapi",
+    "s": 52.58,
+    "e": 53.22
+   },
+   {
+    "w": " untuk",
+    "s": 53.22,
+    "e": 53.56
+   },
+   {
+    "w": " membelbagaikan",
+    "s": 53.56,
+    "e": 54.3
+   },
+   {
+    "w": " simpanan",
+    "s": 54.3,
+    "e": 54.94
+   },
+   {
+    "w": " dan",
+    "s": 54.94,
+    "e": 55.3
+   },
+   {
+    "w": " menjaga",
+    "s": 55.3,
+    "e": 55.74
+   },
+   {
+    "w": " nilai",
+    "s": 55.74,
+    "e": 55.92
+   },
+   {
+    "w": " kekayaan",
+    "s": 55.92,
+    "e": 56.54
+   },
+   {
+    "w": " dan",
+    "s": 56.54,
+    "e": 56.9
+   },
+   {
+    "w": " juga",
+    "s": 56.9,
+    "e": 57.08
+   },
+   {
+    "w": " simpanan",
+    "s": 57.08,
+    "e": 57.72
+   },
+   {
+    "w": " dalam",
+    "s": 57.72,
+    "e": 57.96
+   },
+   {
+    "w": " jangka",
+    "s": 57.96,
+    "e": 58.22
+   },
+   {
+    "w": " panjang.",
+    "s": 58.22,
+    "e": 58.42
+   }
+  ]
+ },
+ {
+  "start": 61.0,
+  "end": 66.8,
+  "text": " Namun jangan pula kita ikut tindakan orang bulat-bulat.",
+  "words": [
+   {
+    "w": " Namun",
+    "s": 61.0,
+    "e": 61.68
+   },
+   {
+    "w": " jangan",
+    "s": 61.68,
+    "e": 62.02
+   },
+   {
+    "w": " pula",
+    "s": 62.02,
+    "e": 62.2
+   },
+   {
+    "w": " kita",
+    "s": 62.2,
+    "e": 62.42
+   },
+   {
+    "w": " ikut",
+    "s": 62.42,
+    "e": 62.64
+   },
+   {
+    "w": " tindakan",
+    "s": 62.64,
+    "e": 62.92
+   },
+   {
+    "w": " orang",
+    "s": 62.92,
+    "e": 63.18
+   },
+   {
+    "w": " bulat",
+    "s": 63.18,
+    "e": 63.38
+   },
+   {
+    "w": "-bulat.",
+    "s": 63.38,
+    "e": 66.8
+   }
+  ]
+ },
+ {
+  "start": 66.8,
+  "end": 81.88,
+  "text": " Uang pesaraan ini perlu mengambil kira perbelanjaan harian, kos kesihatan dan juga dana kecemasan. Bukan semua simpanan sesuai ditukarkan kepada emas. Simpanan emas mesti dengan ilmu, bukan sekadar ikut trend.",
+  "words": [
+   {
+    "w": " Uang",
+    "s": 66.8,
+    "e": 67.76
+   },
+   {
+    "w": " pesaraan",
+    "s": 67.76,
+    "e": 68.34
+   },
+   {
+    "w": " ini",
+    "s": 68.34,
+    "e": 68.84
+   },
+   {
+    "w": " perlu",
+    "s": 68.84,
+    "e": 69.24
+   },
+   {
+    "w": " mengambil",
+    "s": 69.24,
+    "e": 69.6
+   },
+   {
+    "w": " kira",
+    "s": 69.6,
+    "e": 70.04
+   },
+   {
+    "w": " perbelanjaan",
+    "s": 70.04,
+    "e": 70.66
+   },
+   {
+    "w": " harian,",
+    "s": 70.66,
+    "e": 71.08
+   },
+   {
+    "w": " kos",
+    "s": 71.3,
+    "e": 71.4
+   },
+   {
+    "w": " kesihatan",
+    "s": 71.4,
+    "e": 72.04
+   },
+   {
+    "w": " dan",
+    "s": 72.04,
+    "e": 72.4
+   },
+   {
+    "w": " juga",
+    "s": 72.4,
+    "e": 72.7
+   },
+   {
+    "w": " dana",
+    "s": 72.7,
+    "e": 72.92
+   },
+   {
+    "w": " kecemasan.",
+    "s": 72.92,
+    "e": 73.76
+   },
+   {
+    "w": " Bukan",
+    "s": 74.22,
+    "e": 74.44
+   },
+   {
+    "w": " semua",
+    "s": 74.44,
+    "e": 74.78
+   },
+   {
+    "w": " simpanan",
+    "s": 74.78,
+    "e": 75.28
+   },
+   {
+    "w": " sesuai",
+    "s": 75.28,
+    "e": 75.8
+   },
+   {
+    "w": " ditukarkan",
+    "s": 75.8,
+    "e": 76.34
+   },
+   {
+    "w": " kepada",
+    "s": 76.34,
+    "e": 76.68
+   },
+   {
+    "w": " emas.",
+    "s": 76.68,
+    "e": 77.5
+   },
+   {
+    "w": " Simpanan",
+    "s": 78.64,
+    "e": 79.02
+   },
+   {
+    "w": " emas",
+    "s": 79.02,
+    "e": 79.32
+   },
+   {
+    "w": " mesti",
+    "s": 79.32,
+    "e": 79.6
+   },
+   {
+    "w": " dengan",
+    "s": 79.6,
+    "e": 79.82
+   },
+   {
+    "w": " ilmu,",
+    "s": 79.82,
+    "e": 80.34
+   },
+   {
+    "w": " bukan",
+    "s": 80.48,
+    "e": 80.8
+   },
+   {
+    "w": " sekadar",
+    "s": 80.8,
+    "e": 81.28
+   },
+   {
+    "w": " ikut",
+    "s": 81.28,
+    "e": 81.62
+   },
+   {
+    "w": " trend.",
+    "s": 81.62,
+    "e": 81.88
+   }
+  ]
+ },
+ {
+  "start": 85.22,
+  "end": 95.58,
+  "text": " Kalau nak tambah ilmu tentang emas dan pengurusan kewangan, saya calangkan buku uang emas dan juga misi bebas hutang tulisan mentor emas saya, Tuan Muhammad Zuhki Frishab ini.",
+  "words": [
+   {
+    "w": " Kalau",
+    "s": 85.22,
+    "e": 85.86
+   },
+   {
+    "w": " nak",
+    "s": 85.86,
+    "e": 86.02
+   },
+   {
+    "w": " tambah",
+    "s": 86.02,
+    "e": 86.28
+   },
+   {
+    "w": " ilmu",
+    "s": 86.28,
+    "e": 86.7
+   },
+   {
+    "w": " tentang",
+    "s": 86.7,
+    "e": 86.98
+   },
+   {
+    "w": " emas",
+    "s": 86.98,
+    "e": 87.28
+   },
+   {
+    "w": " dan",
+    "s": 87.28,
+    "e": 87.48
+   },
+   {
+    "w": " pengurusan",
+    "s": 87.48,
+    "e": 87.84
+   },
+   {
+    "w": " kewangan,",
+    "s": 87.84,
+    "e": 88.42
+   },
+   {
+    "w": " saya",
+    "s": 88.9,
+    "e": 89.0
+   },
+   {
+    "w": " calangkan",
+    "s": 89.0,
+    "e": 89.44
+   },
+   {
+    "w": " buku",
+    "s": 89.44,
+    "e": 89.74
+   },
+   {
+    "w": " uang",
+    "s": 89.74,
+    "e": 89.88
+   },
+   {
+    "w": " emas",
+    "s": 89.88,
+    "e": 90.38
+   },
+   {
+    "w": " dan",
+    "s": 90.38,
+    "e": 90.68
+   },
+   {
+    "w": " juga",
+    "s": 90.68,
+    "e": 90.94
+   },
+   {
+    "w": " misi",
+    "s": 90.94,
+    "e": 91.32
+   },
+   {
+    "w": " bebas",
+    "s": 91.32,
+    "e": 91.6
+   },
+   {
+    "w": " hutang",
+    "s": 91.6,
+    "e": 92.02
+   },
+   {
+    "w": " tulisan",
+    "s": 92.02,
+    "e": 92.42
+   },
+   {
+    "w": " mentor",
+    "s": 92.42,
+    "e": 92.72
+   },
+   {
+    "w": " emas",
+    "s": 92.72,
+    "e": 92.96
+   },
+   {
+    "w": " saya,",
+    "s": 92.96,
+    "e": 93.52
+   },
+   {
+    "w": " Tuan",
+    "s": 93.78,
+    "e": 93.88
+   },
+   {
+    "w": " Muhammad",
+    "s": 93.88,
+    "e": 94.28
+   },
+   {
+    "w": " Zuhki",
+    "s": 94.28,
+    "e": 94.56
+   },
+   {
+    "w": " Frishab",
+    "s": 94.56,
+    "e": 94.96
+   },
+   {
+    "w": " ini.",
+    "s": 94.96,
+    "e": 95.58
+   }
+  ]
+ },
+ {
+  "start": 96.68,
+  "end": 106.24,
+  "text": " Ingat, sebelum beli emas, faham dulu apa yang kita beli dan kenapa kita beli. Jangan sekadar memiliki emas, milikilah ilmu tentang emas.",
+  "words": [
+   {
+    "w": " Ingat,",
+    "s": 96.68,
+    "e": 97.32
+   },
+   {
+    "w": " sebelum",
+    "s": 97.58,
+    "e": 97.76
+   },
+   {
+    "w": " beli",
+    "s": 97.76,
+    "e": 97.94
+   },
+   {
+    "w": " emas,",
+    "s": 97.94,
+    "e": 98.46
+   },
+   {
+    "w": " faham",
+    "s": 98.6,
+    "e": 98.92
+   },
+   {
+    "w": " dulu",
+    "s": 98.92,
+    "e": 99.28
+   },
+   {
+    "w": " apa",
+    "s": 99.28,
+    "e": 99.64
+   },
+   {
+    "w": " yang",
+    "s": 99.64,
+    "e": 99.76
+   },
+   {
+    "w": " kita",
+    "s": 99.76,
+    "e": 99.98
+   },
+   {
+    "w": " beli",
+    "s": 99.98,
+    "e": 100.46
+   },
+   {
+    "w": " dan",
+    "s": 100.46,
+    "e": 100.72
+   },
+   {
+    "w": " kenapa",
+    "s": 100.72,
+    "e": 101.16
+   },
+   {
+    "w": " kita",
+    "s": 101.16,
+    "e": 101.44
+   },
+   {
+    "w": " beli.",
+    "s": 101.44,
+    "e": 101.98
+   },
+   {
+    "w": " Jangan",
+    "s": 102.2,
+    "e": 102.52
+   },
+   {
+    "w": " sekadar",
+    "s": 102.52,
+    "e": 103.0
+   },
+   {
+    "w": " memiliki",
+    "s": 103.0,
+    "e": 103.4
+   },
+   {
+    "w": " emas,",
+    "s": 103.4,
+    "e": 104.1
+   },
+   {
+    "w": " milikilah",
+    "s": 104.4,
+    "e": 104.7
+   },
+   {
+    "w": " ilmu",
+    "s": 104.7,
+    "e": 105.3
+   },
+   {
+    "w": " tentang",
+    "s": 105.3,
+    "e": 105.54
+   },
+   {
+    "w": " emas.",
+    "s": 105.54,
+    "e": 106.24
+   }
+  ]
+ },
+ {
+  "start": 108.46,
+  "end": 115.18,
+  "text": " Daftar account public goal tanpa bayaran saya update bio ataupun di komen, saya bantu sebaiknya. Semoga bermanfaat.",
+  "words": [
+   {
+    "w": " Daftar",
+    "s": 108.46,
+    "e": 109.16
+   },
+   {
+    "w": " account",
+    "s": 109.16,
+    "e": 109.34
+   },
+   {
+    "w": " public",
+    "s": 109.34,
+    "e": 109.68
+   },
+   {
+    "w": " goal",
+    "s": 109.68,
+    "e": 109.84
+   },
+   {
+    "w": " tanpa",
+    "s": 109.84,
+    "e": 110.2
+   },
+   {
+    "w": " bayaran",
+    "s": 110.2,
+    "e": 110.82
+   },
+   {
+    "w": " saya",
+    "s": 110.82,
+    "e": 111.18
+   },
+   {
+    "w": " update",
+    "s": 111.18,
+    "e": 111.42
+   },
+   {
+    "w": " bio",
+    "s": 111.42,
+    "e": 111.9
+   },
+   {
+    "w": " ataupun",
+    "s": 111.9,
+    "e": 112.28
+   },
+   {
+    "w": " di",
+    "s": 112.28,
+    "e": 112.46
+   },
+   {
+    "w": " komen,",
+    "s": 112.46,
+    "e": 112.9
+   },
+   {
+    "w": " saya",
+    "s": 113.18,
+    "e": 113.24
+   },
+   {
+    "w": " bantu",
+    "s": 113.24,
+    "e": 113.58
+   },
+   {
+    "w": " sebaiknya.",
+    "s": 113.58,
+    "e": 114.14
+   },
+   {
+    "w": " Semoga",
+    "s": 114.26,
+    "e": 114.54
+   },
+   {
+    "w": " bermanfaat.",
+    "s": 114.54,
+    "e": 115.18
+   }
+  ]
+ }
+]

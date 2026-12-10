@@ -1,0 +1,4 @@
+*.mp4
+preview/
+.hyperframes/
+node_modules/

@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;800;900&display=block"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="captions-data.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      body { font-family: "Montserrat", sans-serif; color: #fff; }
+      :root {
+        --gold: #f5c542;
+        --gold2: #ffdf7e;
+        --gold-dark: #b8860b;
+        --ink: #0d1b1e;
+        --red: #ff4d4f;
+        --green: #2ee88a;
+      }
+      .clip { position: absolute; inset: 0; }
+      .anton { font-family: "Anton", sans-serif; letter-spacing: 1px; }
+
+      /* ---------- A-roll ---------- */
+      #cam { position: absolute; inset: 0; z-index: 0; transform-origin: 50% 32%; }
+      #cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #vignette {
+        position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 35%, transparent 55%, rgba(0,0,0,.45) 100%);
+      }
+
+      /* ---------- generic cards ---------- */
+      .card {
+        position: absolute; left: 70px; right: 70px;
+        background: rgba(10, 20, 22, .82);
+        border: 3px solid rgba(245, 197, 66, .85);
+        border-radius: 34px; padding: 34px 40px;
+        box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      }
+      .chip {
+        position: absolute; left: 50%; transform: translateX(-50%);
+        white-space: nowrap; padding: 22px 46px; border-radius: 999px;
+        background: linear-gradient(180deg, var(--gold2), var(--gold) 55%, var(--gold-dark));
+        color: #1a1200; font-weight: 900; font-size: 54px;
+        box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      }
+      .gold-text {
+        background: linear-gradient(180deg, #fff3c4 0%, var(--gold2) 30%, var(--gold) 60%, var(--gold-dark) 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .dim { position: absolute; inset: 0; background: rgba(5, 10, 12, .72); }
+
+      /* ---------- HOOK ---------- */
+      #hook { background: #0b0b0b; overflow: hidden; }
+      #hook-bg {
+        position: absolute; inset: -60px; background: url(assets/invoice.jpg) center/cover;
+        filter: blur(28px) brightness(.45);
+      }
+      #hook-img {
+        position: absolute; left: 40px; right: 40px; top: 560px; height: 760px;
+        background: url(assets/invoice.jpg) 62% 30%/165% auto no-repeat;
+        border-radius: 30px; border: 4px solid var(--gold);
+        box-shadow: 0 30px 80px rgba(0,0,0,.7);
+        transform-origin: 70% 20%;
+      }
+      #hook-top { position: absolute; top: 150px; left: 0; right: 0; text-align: center; }
+      #hook-top .l1 { font-size: 78px; font-weight: 900; text-shadow: 0 6px 20px rgba(0,0,0,.7); }
+      #hook-top .amt { font-size: 200px; line-height: 1.05; }
+      #hook-top .l3 { font-size: 92px; font-weight: 900; text-shadow: 0 6px 20px rgba(0,0,0,.7); }
+      #hook-q {
+        position: absolute; top: 1250px; left: 50%; transform: translateX(-50%);
+        background: var(--red); color: #fff; font-weight: 900; font-size: 64px;
+        padding: 18px 44px; border-radius: 20px; white-space: nowrap;
+        box-shadow: 0 14px 40px rgba(0,0,0,.5);
+      }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+
+      /* ---------- RM150K counter ---------- */
+      #rm-card { top: 150px; text-align: center; }
+      #rm-card .lbl { font-size: 44px; font-weight: 800; opacity: .9; }
+      #rm-card .val { font-size: 150px; line-height: 1.1; }
+
+      /* ---------- invoice proof ---------- */
+      #proof {
+        position: absolute; top: 120px; right: 60px; width: 470px; height: 420px;
+        background: url(assets/invoice.jpg) 20% 18%/240% auto no-repeat;
+        border: 6px solid #fff; border-radius: 18px; transform: rotate(4deg);
+        box-shadow: 0 20px 50px rgba(0,0,0,.6);
+      }
+      #proof-tag {
+        position: absolute; top: 470px; left: 60px; padding: 22px 34px; border-radius: 22px;
+        background: rgba(10,20,22,.9); border: 3px solid var(--gold); font-size: 46px; font-weight: 900;
+      }
+      #proof-tag small { display: block; font-size: 32px; font-weight: 600; opacity: .85; }
+
+      /* ---------- KENAPA ---------- */
+      #why { position: absolute; top: 210px; left: 0; right: 0; text-align: center; font-size: 210px; }
+
+      /* ---------- jangka panjang chip ---------- */
+      #long-chip { top: 230px; }
+
+      /* ---------- ILMU stamp ---------- */
+      #ilmu-word { position: absolute; top: 470px; left: 0; right: 0; text-align: center; font-size: 330px; line-height: 1; }
+      #ilmu-sub { position: absolute; top: 380px; left: 0; right: 0; text-align: center; font-size: 60px; font-weight: 800; }
+
+      /* ---------- chart ---------- */
+      #chart-card { top: 110px; height: 430px; padding: 26px 30px; }
+      #chart-card .ttl { font-size: 40px; font-weight: 900; }
+      #chart-card svg { position: absolute; left: 30px; top: 100px; width: 880px; height: 300px; }
+      .tag-up, .tag-down { position: absolute; font-size: 38px; font-weight: 900; padding: 8px 20px; border-radius: 14px; }
+      .tag-up { background: var(--green); color: #032; }
+      .tag-down { background: var(--red); color: #fff; }
+
+      /* ---------- calm cards ---------- */
+      .rule { top: 160px; display: flex; align-items: center; gap: 30px; }
+      .rule .arrow { width: 130px; height: 130px; border-radius: 26px; display: grid; place-items: center; font-size: 96px; font-weight: 900; flex: none; }
+      .rule .txt { font-size: 50px; font-weight: 900; line-height: 1.15; }
+      .rule .txt span { display: block; font-size: 38px; font-weight: 600; opacity: .85; }
+
+      /* ---------- tujuan list ---------- */
+      #goal-card { top: 110px; }
+      #goal-card .ttl { font-size: 44px; font-weight: 900; margin-bottom: 18px; }
+      .row { display: flex; align-items: center; gap: 22px; font-size: 46px; font-weight: 800; margin-top: 16px; }
+      .ico { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 44px; flex: none; }
+      .ico.no { background: var(--red); }
+      .ico.yes { background: var(--green); color: #032; }
+      .strike { position: relative; }
+      .strike::after { content: ""; position: absolute; left: -6px; right: -6px; top: 52%; height: 7px; background: var(--red); transform: scaleX(var(--s, 0)); transform-origin: left; }
+
+      /* ---------- warning ---------- */
+      #warn {
+        position: absolute; top: 180px; left: 50px; right: 50px; padding: 30px 30px; text-align: center;
+        background: repeating-linear-gradient(-45deg, #ffcc00 0 34px, #111 34px 68px);
+        border-radius: 26px; box-shadow: 0 20px 50px rgba(0,0,0,.6);
+      }
+      #warn .in { background: var(--red); border-radius: 16px; padding: 22px 10px; }
+      #warn .t1 { font-size: 42px; font-weight: 900; letter-spacing: 6px; }
+      #warn .t2 { font-size: 76px; line-height: 1.1; }
+
+      /* ---------- pesaraan list ---------- */
+      #need-card { top: 100px; }
+      #need-card .ttl { font-size: 40px; font-weight: 900; color: var(--gold); margin-bottom: 8px; }
+      .need { display: flex; align-items: center; gap: 24px; font-size: 50px; font-weight: 900; margin-top: 18px; }
+      .need .n { width: 72px; height: 72px; border-radius: 18px; background: var(--gold); color: #1a1200; display: grid; place-items: center; font-size: 42px; flex: none; }
+
+      /* ---------- allocation bar ---------- */
+      #alloc-card { top: 140px; }
+      #alloc-card .ttl { font-size: 46px; font-weight: 900; margin-bottom: 24px; }
+      #bar { display: flex; height: 110px; border-radius: 20px; overflow: hidden; }
+      #bar div { height: 100%; display: grid; place-items: center; font-weight: 900; font-size: 28px; transform-origin: left; }
+      #legend { display: flex; justify-content: space-between; margin-top: 16px; font-size: 30px; font-weight: 700; opacity: .9; }
+
+      /* ---------- quote ---------- */
+      .quote-wrap { position: absolute; left: 70px; right: 70px; top: 330px; text-align: center; }
+      .quote-wrap .q { font-size: 108px; line-height: 1.08; text-transform: uppercase; }
+      .quote-wrap .mark { font-size: 220px; line-height: .6; color: var(--gold); font-family: "Anton", sans-serif; }
+
+      /* ---------- books ---------- */
+      #books { position: absolute; top: 120px; left: 0; right: 0; height: 520px; }
+      .book {
+        position: absolute; top: 40px; width: 330px; height: 460px; border-radius: 10px 22px 22px 10px;
+        padding: 40px 30px; display: flex; flex-direction: column; justify-content: space-between;
+        box-shadow: inset 14px 0 0 rgba(0,0,0,.25), 0 26px 60px rgba(0,0,0,.6);
+      }
+      .book .bt { font-size: 74px; line-height: 1; }
+      .book .bs { font-size: 30px; font-weight: 800; letter-spacing: 3px; opacity: .85; }
+      #book1 { left: 150px; background: linear-gradient(160deg, #3b1d0a, #1a0c03); border: 3px solid var(--gold); transform: rotate(-6deg); }
+      #book2 { right: 150px; background: linear-gradient(160deg, #0b3b2e, #04170f); border: 3px solid var(--gold); transform: rotate(6deg); }
+      #book-tag { position: absolute; top: 650px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 40px; padding: 16px 36px; }
+
+      /* ---------- apa / kenapa ---------- */
+      .qchip { position: absolute; top: 200px; font-size: 96px; padding: 20px 50px; border-radius: 26px; background: rgba(10,20,22,.9); border: 4px solid var(--gold); }
+      #q-apa { left: 110px; transform: rotate(-4deg); }
+      #q-kenapa { right: 90px; top: 330px; transform: rotate(4deg); }
+      #ingat { position: absolute; top: 90px; left: 0; right: 0; text-align: center; font-size: 56px; font-weight: 900; color: var(--gold); letter-spacing: 8px; }
+
+      /* ---------- CTA ---------- */
+      #cta-card { top: 150px; text-align: center; padding: 44px 40px 50px; }
+      #cta-card .t1 { font-size: 48px; font-weight: 800; }
+      #cta-card .t2 { font-size: 104px; line-height: 1.05; margin: 10px 0 4px; }
+      #cta-card .t3 { font-size: 60px; font-weight: 900; color: var(--green); }
+      #cta-btn { position: absolute; top: 720px; font-size: 52px; padding: 30px 60px; }
+      #tap { position: absolute; top: 790px; left: 700px; width: 110px; height: 110px; border-radius: 50%; border: 8px solid #fff; background: rgba(255,255,255,.25); }
+
+      /* ---------- captions ---------- */
+      #captions { position: absolute; left: 40px; right: 40px; top: 1430px; height: 260px; }
+      .cg {
+        position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0;
+        font-family: "Anton", sans-serif; font-size: 92px; line-height: 1.15; text-transform: uppercase;
+      }
+      .cw {
+        display: inline-block; margin: 0 10px; color: #fff;
+        -webkit-text-stroke: 10px #000; paint-order: stroke fill;
+        text-shadow: 0 8px 24px rgba(0,0,0,.6);
+      }
+      .cw.hl { color: var(--gold); }
+
+      #progress { position: absolute; left: 0; bottom: 0; height: 12px; width: 1080px; background: linear-gradient(90deg, var(--gold-dark), var(--gold2)); transform-origin: left; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="80.03" data-width="1080" data-height="1920">
+
+      <!-- ================= A-ROLL (cut, de-paused, repeat removed) ================= -->
+      <div id="cam">
+        <video id="a-roll" src="cut.mp4" playsinline data-start="0" data-duration="80.03" data-has-audio="true"></video>
+        <div id="vignette"></div>
+      </div>
+
+      <!-- ================= HOOK 0–3.4s ================= -->
+      <div id="hook" class="clip" data-start="0" data-duration="3.4" data-track-index="2">
+        <div id="hook-bg"></div>
+        <div id="hook-img"></div>
+        <div id="hook-top">
+          <div class="l1">PESARA INI TUKAR</div>
+          <div class="amt anton gold-text" id="hook-amt">RM146,476</div>
+          <div class="l3">JADI EMAS!</div>
+        </div>
+        <div id="hook-q">BIJAK... ATAU SILAP?</div>
+      </div>
+
+      <!-- RM150,000 savings counter -->
+      <div id="sc-rm" class="clip" data-start="4.3" data-duration="2.5" data-track-index="2">
+        <div class="card" id="rm-card">
+          <div class="lbl">SIMPANAN PERSARAAN</div>
+          <div class="val anton gold-text" id="rm-val">RM0</div>
+        </div>
+      </div>
+
+      <!-- Invoice proof card -->
+      <div id="sc-proof" class="clip" data-start="9.2" data-duration="3.3" data-track-index="2">
+        <div id="proof"></div>
+        <div id="proof-tag">11 BAR x 20g<small>= 220g emas 999.9</small></div>
+      </div>
+
+      <!-- KENAPA? -->
+      <div id="sc-why" class="clip" data-start="12.45" data-duration="1.3" data-track-index="2">
+        <div id="why" class="anton gold-text">KENAPA?</div>
+      </div>
+
+      <!-- Jangka panjang -->
+      <div id="sc-long" class="clip" data-start="16.1" data-duration="2.1" data-track-index="2">
+        <div class="chip" id="long-chip">SIMPAN NILAI JANGKA PANJANG</div>
+      </div>
+
+      <!-- ILMU stamp -->
+      <div id="sc-ilmu" class="clip" data-start="18.2" data-duration="2.0" data-track-index="2">
+        <div class="dim" id="ilmu-dim" style="opacity: 0"></div>
+        <div id="ilmu-sub">DI SINILAH PENTINGNYA</div>
+        <div id="ilmu-word" class="anton gold-text">ILMU</div>
+      </div>
+
+      <!-- Price chart -->
+      <div id="sc-chart" class="clip" data-start="20.2" data-duration="2.95" data-track-index="2">
+        <div class="card" id="chart-card">
+          <div class="ttl">HARGA EMAS: NAIK &amp; TURUN</div>
+          <svg viewBox="0 0 880 300">
+            <polyline id="chart-line" fill="none" stroke="#f5c542" stroke-width="10" stroke-linejoin="round" stroke-linecap="butt"
+              points="0,240 90,200 170,225 260,140 340,175 430,90 510,150 590,120 670,200 760,110 880,40"
+              pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+          </svg>
+          <div class="tag-up" id="tag-up" style="left: 560px; top: 110px">NAIK</div>
+          <div class="tag-down" id="tag-down" style="left: 600px; top: 330px">TURUN</div>
+        </div>
+      </div>
+
+      <!-- Harga turun -->
+      <div id="sc-down" class="clip" data-start="23.1" data-duration="2.45" data-track-index="2">
+        <div class="card rule" id="rule-down">
+          <div class="arrow" style="background: var(--red)">&#8595;</div>
+          <div class="txt">HARGA TURUN?<span>Tak semestinya panik.</span></div>
+        </div>
+      </div>
+
+      <!-- Harga naik -->
+      <div id="sc-up" class="clip" data-start="25.55" data-duration="3.1" data-track-index="2">
+        <div class="card rule" id="rule-up">
+          <div class="arrow" style="background: var(--green); color: #032">&#8593;</div>
+          <div class="txt">HARGA NAIK?<span>Tak terburu-buru jual.</span></div>
+        </div>
+      </div>
+
+      <!-- Tujuan asal -->
+      <div id="sc-goal" class="clip" data-start="28.7" data-duration="10.95" data-track-index="2">
+        <div class="card" id="goal-card">
+          <div class="ttl">TUJUAN ASAL BELI EMAS</div>
+          <div class="row" id="g1"><div class="ico no">&#10005;</div><div class="strike" id="g1s">Kejar untung cepat</div></div>
+          <div class="row" id="g2"><div class="ico yes">&#10003;</div><div>Pelbagaikan simpanan</div></div>
+          <div class="row" id="g3"><div class="ico yes">&#10003;</div><div>Jaga nilai jangka panjang</div></div>
+        </div>
+      </div>
+
+      <!-- Warning -->
+      <div id="sc-warn" class="clip" data-start="39.65" data-duration="2.75" data-track-index="2">
+        <div id="warn"><div class="in"><div class="t1">AMARAN</div><div class="t2 anton">JANGAN IKUT BULAT-BULAT</div></div></div>
+      </div>
+
+      <!-- Wang pesaraan needs -->
+      <div id="sc-need" class="clip" data-start="42.4" data-duration="6.35" data-track-index="2">
+        <div class="card" id="need-card">
+          <div class="ttl">WANG PESARAAN PERLU AMBIL KIRA:</div>
+          <div class="need" id="n1"><div class="n">1</div>Perbelanjaan harian</div>
+          <div class="need" id="n2"><div class="n">2</div>Kos kesihatan</div>
+          <div class="need" id="n3"><div class="n">3</div>Dana kecemasan</div>
+        </div>
+      </div>
+
+      <!-- Allocation bar -->
+      <div id="sc-alloc" class="clip" data-start="48.75" data-duration="2.9" data-track-index="2">
+        <div class="card" id="alloc-card">
+          <div class="ttl">BUKAN SEMUA KE EMAS</div>
+          <div id="bar">
+            <div id="b1" style="width: 31%; background: var(--gold); color: #1a1200">EMAS</div>
+            <div id="b2" style="width: 23%; background: #3fa7ff">HARIAN</div>
+            <div id="b3" style="width: 23%; background: #ff7aa8">KESIHATAN</div>
+            <div id="b4" style="width: 23%; background: var(--green); color: #032">KECEMASAN</div>
+          </div>
+          <div id="legend"><span>* Contoh sahaja, ikut keperluan sendiri</span></div>
+        </div>
+      </div>
+
+      <!-- Quote 1 -->
+      <div id="sc-quote1" class="clip" data-start="51.65" data-duration="3.15" data-track-index="2">
+        <div class="dim" id="q1-dim" style="opacity: 0"></div>
+        <div class="quote-wrap" id="q1">
+          <div class="mark">&ldquo;</div>
+          <div class="q anton">SIMPAN EMAS MESTI DENGAN <span class="gold-text">ILMU</span>,<br />BUKAN IKUT <span style="color: var(--red)">TREND</span>.</div>
+        </div>
+      </div>
+
+      <!-- Books -->
+      <div id="sc-books" class="clip" data-start="58.6" data-duration="5.65" data-track-index="2">
+        <div id="books">
+          <div class="book" id="book1"><div class="bs">BUKU</div><div class="bt anton gold-text">WANG EMAS</div><div class="bs">MENTOR EMAS</div></div>
+          <div class="book" id="book2"><div class="bs">BUKU</div><div class="bt anton gold-text">MISI BEBAS HUTANG</div><div class="bs">MENTOR EMAS</div></div>
+          <div class="chip" id="book-tag">BACAAN WAJIB</div>
+        </div>
+      </div>
+
+      <!-- Apa / Kenapa -->
+      <div id="sc-apa" class="clip" data-start="64.3" data-duration="5.4" data-track-index="2">
+        <div id="ingat">INGAT!</div>
+        <div class="qchip anton" id="q-apa"><span class="gold-text">APA?</span></div>
+        <div class="qchip anton" id="q-kenapa"><span class="gold-text">KENAPA?</span></div>
+      </div>
+
+      <!-- Quote 2 (closer) -->
+      <div id="sc-quote2" class="clip" data-start="69.75" data-duration="3.6" data-track-index="2">
+        <div class="dim" id="q2-dim" style="opacity: 0"></div>
+        <div class="quote-wrap" id="q2">
+          <div class="q anton" id="q2a">JANGAN SEKADAR<br />MEMILIKI EMAS</div>
+          <div class="q anton gold-text" id="q2b" style="margin-top: 30px">MILIKILAH<br />ILMU EMAS</div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div id="sc-cta" class="clip" data-start="73.35" data-duration="6.68" data-track-index="2">
+        <div class="card" id="cta-card">
+          <div class="t1">DAFTAR AKAUN</div>
+          <div class="t2 anton gold-text">PUBLIC GOLD</div>
+          <div class="t3">PERCUMA</div>
+        </div>
+        <div class="chip" id="cta-btn">LINK DI BIO / KOMEN</div>
+        <div id="tap"></div>
+      </div>
+
+      <!-- Captions -->
+      <div id="captions" class="clip" data-start="0" data-duration="80.03" data-track-index="5" style="inset: auto; left: 40px; right: 40px; top: 1430px; height: 260px"></div>
+
+      <div id="flash" class="clip" data-start="0" data-duration="80.03" data-track-index="6" style="inset: 0"></div>
+      <div id="progress" class="clip" data-start="0" data-duration="80.03" data-track-index="6" style="inset: auto; left: 0; bottom: 0"></div>
+
+      <!-- ================= SFX ================= -->
+      <audio id="sfx-01-impact" class="clip" src="assets/sfx/impact.wav" data-start="0.05" data-duration="0.9" data-volume="0.55"></audio>
+      <audio id="sfx-02-ding" class="clip" src="assets/sfx/ding.wav" data-start="0.45" data-duration="1.2" data-volume="0.35"></audio>
+      <audio id="sfx-03-pop" class="clip" src="assets/sfx/pop.wav" data-start="1.55" data-duration="0.18" data-volume="0.6"></audio>
+      <audio id="sfx-04-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="3.05" data-duration="0.6" data-volume="0.5"></audio>
+      <audio id="sfx-05-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="4.2" data-duration="0.6" data-volume="0.35"></audio>
+      <audio id="sfx-06-ding" class="clip" src="assets/sfx/ding.wav" data-start="5.9" data-duration="1.2" data-volume="0.4"></audio>
+      <audio id="sfx-07-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="9.1" data-duration="0.6" data-volume="0.4"></audio>
+      <audio id="sfx-08-pop" class="clip" src="assets/sfx/pop.wav" data-start="12.45" data-duration="0.18" data-volume="0.7"></audio>
+      <audio id="sfx-09-pop" class="clip" src="assets/sfx/pop.wav" data-start="16.1" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-10-riser" class="clip" src="assets/sfx/riser.wav" data-start="18.4" data-duration="1.2" data-volume="0.25"></audio>
+      <audio id="sfx-11-impact" class="clip" src="assets/sfx/impact.wav" data-start="19.6" data-duration="0.9" data-volume="0.6"></audio>
+      <audio id="sfx-12-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="20.15" data-duration="0.6" data-volume="0.4"></audio>
+      <audio id="sfx-13-pop" class="clip" src="assets/sfx/pop.wav" data-start="23.1" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-14-pop" class="clip" src="assets/sfx/pop.wav" data-start="25.55" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-15-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="28.65" data-duration="0.6" data-volume="0.35"></audio>
+      <audio id="sfx-16-click" class="clip" src="assets/sfx/click.wav" data-start="31.6" data-duration="0.06" data-volume="0.6"></audio>
+      <audio id="sfx-17-pop" class="clip" src="assets/sfx/pop.wav" data-start="34.4" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-18-pop" class="clip" src="assets/sfx/pop.wav" data-start="36.6" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-19-alert" class="clip" src="assets/sfx/alert.wav" data-start="39.7" data-duration="0.5" data-volume="0.3"></audio>
+      <audio id="sfx-20-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="42.35" data-duration="0.6" data-volume="0.35"></audio>
+      <audio id="sfx-21-pop" class="clip" src="assets/sfx/pop.wav" data-start="45.0" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-22-pop" class="clip" src="assets/sfx/pop.wav" data-start="46.3" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-23-pop" class="clip" src="assets/sfx/pop.wav" data-start="47.7" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-24-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="48.7" data-duration="0.6" data-volume="0.35"></audio>
+      <audio id="sfx-25-impact" class="clip" src="assets/sfx/impact.wav" data-start="51.7" data-duration="0.9" data-volume="0.45"></audio>
+      <audio id="sfx-26-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="58.55" data-duration="0.6" data-volume="0.4"></audio>
+      <audio id="sfx-27-pop" class="clip" src="assets/sfx/pop.wav" data-start="60.2" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-28-pop" class="clip" src="assets/sfx/pop.wav" data-start="66.9" data-duration="0.18" data-volume="0.6"></audio>
+      <audio id="sfx-29-pop" class="clip" src="assets/sfx/pop.wav" data-start="68.4" data-duration="0.18" data-volume="0.6"></audio>
+      <audio id="sfx-30-riser" class="clip" src="assets/sfx/riser.wav" data-start="68.7" data-duration="1.2" data-volume="0.2"></audio>
+      <audio id="sfx-31-impact" class="clip" src="assets/sfx/impact.wav" data-start="69.8" data-duration="0.9" data-volume="0.5"></audio>
+      <audio id="sfx-32-ding" class="clip" src="assets/sfx/ding.wav" data-start="72.0" data-duration="1.2" data-volume="0.4"></audio>
+      <audio id="sfx-33-whoosh" class="clip" src="assets/sfx/whoosh.wav" data-start="73.3" data-duration="0.6" data-volume="0.4"></audio>
+      <audio id="sfx-34-ding" class="clip" src="assets/sfx/ding.wav" data-start="74.4" data-duration="1.2" data-volume="0.35"></audio>
+      <audio id="sfx-35-click" class="clip" src="assets/sfx/click.wav" data-start="76.3" data-duration="0.06" data-volume="0.7"></audio>
+      <audio id="sfx-36-click" class="clip" src="assets/sfx/click.wav" data-start="77.5" data-duration="0.06" data-volume="0.7"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const B = "back.out(1.8)", E = "power3.out";
+
+      // ---------- camera punch-ins (emphasis moments) ----------
+      const punch = (t, s, hold) => {
+        tl.to("#cam", { scale: s, duration: 0.25, ease: E }, t);
+        tl.to("#cam", { scale: 1, duration: 0.4, ease: "power2.inOut" }, t + hold);
+      };
+      punch(5.2, 1.1, 1.3);    // RM150,000
+      punch(12.45, 1.18, 0.9); // Kenapa?
+      punch(19.6, 1.15, 0.5);  // ilmu
+      punch(24.9, 1.08, 0.6);  // panik
+      punch(41.9, 1.12, 0.45); // bulat-bulat
+      punch(53.4, 1.1, 1.2);   // trend
+      punch(66.9, 1.08, 2.4);  // apa / kenapa
+      tl.fromTo("#cam", { scale: 1.12 }, { scale: 1, duration: 0.6, ease: E }, 3.4); // land after hook
+
+      // ---------- HOOK ----------
+      tl.set("#flash", { opacity: 0.9 }, 0);
+      tl.to("#flash", { opacity: 0, duration: 0.35 }, 0.02);
+      tl.from("#hook-img", { scale: 1.35, y: 120, opacity: 0, duration: 0.6, ease: E }, 0);
+      tl.to("#hook-img", { scale: 1.08, duration: 2.8, ease: "none" }, 0.6);
+      tl.from("#hook-top .l1", { y: -60, opacity: 0, duration: 0.35, ease: E }, 0.05);
+      tl.from("#hook-amt", { scale: 2.2, opacity: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.3);
+      tl.from("#hook-top .l3", { y: 40, opacity: 0, duration: 0.35, ease: E }, 0.75);
+      tl.from("#hook-q", { scale: 0, rotation: -8, duration: 0.4, ease: B }, 1.55);
+      tl.to("#hook-q", { rotation: 2, yoyo: true, repeat: 3, duration: 0.18, ease: "sine.inOut" }, 1.95);
+      tl.to("#hook", { yPercent: -100, duration: 0.35, ease: "power3.in" }, 3.05);
+
+      // ---------- RM counter ----------
+      tl.from("#rm-card", { y: -80, opacity: 0, duration: 0.4, ease: E }, 4.3);
+      const rm = { v: 0 };
+      tl.to(rm, { v: 150000, duration: 1.2, ease: "power2.out",
+        onUpdate: () => { document.getElementById("rm-val").textContent = "RM" + (Math.round(rm.v / 1000) * 1000).toLocaleString("en-US"); } }, 4.6);
+      tl.to("#rm-card", { y: -60, opacity: 0, duration: 0.3 }, 6.5);
+
+      // ---------- proof ----------
+      tl.from("#proof", { x: 600, rotation: 25, duration: 0.5, ease: E }, 9.2);
+      tl.from("#proof-tag", { x: -500, duration: 0.45, ease: E }, 9.55);
+      tl.to(["#proof", "#proof-tag"], { opacity: 0, duration: 0.3 }, 12.15);
+
+      // ---------- Kenapa ----------
+      tl.from("#why", { scale: 3, opacity: 0, duration: 0.35, ease: "back.out(1.2)" }, 12.45);
+      tl.to("#why", { opacity: 0, duration: 0.2 }, 13.55);
+
+      // ---------- jangka panjang ----------
+      tl.from("#long-chip", { y: -50, scale: 0.6, opacity: 0, duration: 0.4, ease: B }, 16.1);
+      tl.to("#long-chip", { opacity: 0, duration: 0.25 }, 17.95);
+
+      // ---------- ILMU ----------
+      tl.fromTo("#ilmu-dim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 18.2);
+      tl.from("#ilmu-sub", { y: 30, opacity: 0, duration: 0.35, ease: E }, 18.3);
+      tl.from("#ilmu-word", { scale: 2.6, opacity: 0, duration: 0.3, ease: "power4.in" }, 19.35);
+      tl.set("#flash", { opacity: 0.5 }, 19.65);
+      tl.to("#flash", { opacity: 0, duration: 0.3 }, 19.67);
+      tl.to(["#ilmu-dim", "#ilmu-sub", "#ilmu-word"], { opacity: 0, duration: 0.2 }, 20.0);
+
+      // ---------- chart ----------
+      tl.from("#chart-card", { y: -60, opacity: 0, duration: 0.35, ease: E }, 20.2);
+      tl.to("#chart-line", { attr: { "stroke-dashoffset": 0 }, duration: 2.0, ease: "power1.inOut" }, 20.4);
+      tl.from("#tag-up", { scale: 0, duration: 0.3, ease: B }, 22.1);
+      tl.from("#tag-down", { scale: 0, duration: 0.3, ease: B }, 22.6);
+      tl.to("#chart-card", { opacity: 0, duration: 0.2 }, 22.95);
+
+      // ---------- rules ----------
+      tl.from("#rule-down", { x: -900, duration: 0.4, ease: E }, 23.1);
+      tl.to("#rule-down", { x: 900, duration: 0.3, ease: "power2.in" }, 25.25);
+      tl.from("#rule-up", { x: -900, duration: 0.4, ease: E }, 25.55);
+      tl.to("#rule-up", { opacity: 0, duration: 0.25 }, 28.4);
+
+      // ---------- goals ----------
+      tl.from("#goal-card", { y: -60, opacity: 0, duration: 0.35, ease: E }, 28.7);
+      tl.set(["#g1", "#g2", "#g3"], { opacity: 0 }, 0);
+      tl.fromTo("#g1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3 }, 30.9);
+      tl.to("#g1s", { "--s": 1, duration: 0.35, ease: "power2.out" }, 31.6);
+      tl.to("#g1", { opacity: 0.45, duration: 0.3 }, 32.0);
+      tl.fromTo("#g2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3 }, 34.4);
+      tl.fromTo("#g3", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3 }, 36.6);
+      tl.to("#goal-card", { opacity: 0, duration: 0.25 }, 39.4);
+
+      // ---------- warning ----------
+      tl.from("#warn", { scale: 0.3, opacity: 0, duration: 0.35, ease: B }, 39.65);
+      tl.to("#warn", { x: 14, yoyo: true, repeat: 5, duration: 0.05 }, 41.9);
+      tl.to("#warn", { opacity: 0, duration: 0.2 }, 42.2);
+
+      // ---------- needs ----------
+      tl.from("#need-card", { y: -60, opacity: 0, duration: 0.35, ease: E }, 42.4);
+      tl.set(["#n1", "#n2", "#n3"], { opacity: 0 }, 0);
+      [["#n1", 45.0], ["#n2", 46.3], ["#n3", 47.7]].forEach(([id, t]) =>
+        tl.fromTo(id, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: B }, t));
+      tl.to("#need-card", { opacity: 0, duration: 0.2 }, 48.55);
+
+      // ---------- allocation ----------
+      tl.from("#alloc-card", { y: -60, opacity: 0, duration: 0.35, ease: E }, 48.75);
+      ["#b1", "#b2", "#b3", "#b4"].forEach((id, i) =>
+        tl.from(id, { scaleX: 0, duration: 0.35, ease: E }, 49.1 + i * 0.3));
+      tl.to("#alloc-card", { opacity: 0, duration: 0.2 }, 51.45);
+
+      // ---------- quote 1 ----------
+      tl.fromTo("#q1-dim", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 51.65);
+      tl.from("#q1", { scale: 1.4, opacity: 0, duration: 0.35, ease: E }, 51.7);
+      tl.to("#q1", { scale: 1.05, duration: 2.6, ease: "none" }, 52.05);
+      tl.to(["#q1-dim", "#q1"], { opacity: 0, duration: 0.2 }, 54.6);
+
+      // ---------- books ----------
+      tl.from("#book1", { y: 700, rotation: -30, duration: 0.5, ease: E }, 58.6);
+      tl.from("#book2", { y: 700, rotation: 30, duration: 0.5, ease: E }, 60.15);
+      tl.from("#book-tag", { scale: 0, duration: 0.35, ease: B }, 61.3);
+      tl.to("#books", { opacity: 0, duration: 0.25 }, 64.0);
+
+      // ---------- apa / kenapa ----------
+      tl.from("#ingat", { y: -40, opacity: 0, duration: 0.3, ease: E }, 64.3);
+      tl.from("#q-apa", { scale: 0, duration: 0.35, ease: B }, 66.9);
+      tl.from("#q-kenapa", { scale: 0, duration: 0.35, ease: B }, 68.4);
+      tl.to(["#ingat", "#q-apa", "#q-kenapa"], { opacity: 0, duration: 0.2 }, 69.5);
+
+      // ---------- quote 2 ----------
+      tl.fromTo("#q2-dim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 69.75);
+      tl.from("#q2a", { y: 60, opacity: 0, duration: 0.4, ease: E }, 69.8);
+      tl.from("#q2b", { scale: 2, opacity: 0, duration: 0.35, ease: "power4.in" }, 71.8);
+      tl.set("#flash", { opacity: 0.4 }, 72.15);
+      tl.to("#flash", { opacity: 0, duration: 0.3 }, 72.17);
+      tl.to(["#q2-dim", "#q2"], { opacity: 0, duration: 0.2 }, 73.15);
+
+      // ---------- CTA ----------
+      tl.from("#cta-card", { y: -80, opacity: 0, duration: 0.4, ease: E }, 73.35);
+      tl.from("#cta-card .t3", { scale: 0, duration: 0.35, ease: B }, 74.7);
+      tl.from("#cta-btn", { scale: 0, duration: 0.4, ease: B }, 75.9);
+      tl.to("#cta-btn", { scale: 1.08, yoyo: true, repeat: 7, duration: 0.25, ease: "sine.inOut" }, 76.3);
+      tl.set("#tap", { opacity: 0 }, 0);
+      tl.fromTo("#tap", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.25 }, 76.2);
+      tl.to("#tap", { scale: 0.8, yoyo: true, repeat: 5, duration: 0.3 }, 76.45);
+
+      // ---------- captions (word-by-word pop + highlight) ----------
+      const box = document.getElementById("captions");
+      (window.CAPTIONS || []).forEach((g, gi) => {
+        const el = document.createElement("div");
+        el.className = "cg";
+        g.w.forEach((w, wi) => {
+          const s = document.createElement("span");
+          s.className = "cw" + (w.hl ? " hl" : "");
+          s.textContent = w.t.replace(/\.$/, "");
+          s.id = `w${gi}_${wi}`;
+          el.appendChild(s);
+          el.appendChild(document.createTextNode(" "));
+        });
+        box.appendChild(el);
+        tl.set(el, { opacity: 1 }, g.s);
+        tl.set(el, { opacity: 0 }, g.e);
+        g.w.forEach((w, wi) => {
+          tl.fromTo(`#w${gi}_${wi}`, { scale: 0.6, opacity: 0.0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2.5)" }, Math.max(g.s, w.s - 0.04));
+        });
+      });
+
+      // ---------- progress bar ----------
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: 80.03, ease: "none" }, 0);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
