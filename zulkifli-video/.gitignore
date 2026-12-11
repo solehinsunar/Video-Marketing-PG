@@ -1,0 +1,7 @@
+# large media, rebuilt from the source video (see tools/)
+assets/talk.mp4
+assets/voice.wav
+preview/
+renders/
+.hyperframes/
+node_modules/

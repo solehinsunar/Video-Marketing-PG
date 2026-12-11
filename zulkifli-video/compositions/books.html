@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; font-family:'Montserrat', sans-serif; color:var(--ink); }
+    .zone { position:absolute; left:130px; right:170px; top:300px; height:250px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+    .pill { display:inline-block; background:var(--panel); border-radius:22px; padding:14px 30px; box-shadow:0 10px 40px rgba(0,0,0,.45); }
+    .kicker { font-weight:700; font-size:34px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+    .big { font-weight:900; font-size:96px; line-height:1; text-transform:uppercase; letter-spacing:-.01em; text-shadow:0 6px 30px rgba(0,0,0,.55); }
+    .gold { color:var(--gold); }
+    .red { color:var(--red); }
+    #books-panel { position:absolute; left:0; right:0; top:840px; bottom:0; background:linear-gradient(180deg, rgba(8,12,14,0) 0, rgba(8,12,14,.92) 80px, #0b1113 100%); }
+    #books-k { position:absolute; left:120px; right:160px; top:930px; text-align:center; }
+    #books-img { position:absolute; left:200px; top:900px; width:640px; height:640px; object-fit:contain; filter:drop-shadow(0 24px 40px rgba(0,0,0,.6)); }
+    #books-tags { position:absolute; left:120px; right:160px; top:1470px; display:flex; justify-content:center; gap:18px; }
+    .tag { font-weight:900; font-size:30px; padding:10px 20px; border-radius:14px; background:var(--gold); color:#111; text-transform:uppercase; }
+    #books-name { position:absolute; left:130px; right:170px; top:1555px; text-align:center; background:var(--panel); border:2px solid rgba(247,190,47,.6); border-radius:24px; padding:18px 20px; }
+    #books-name .n { font-weight:900; font-size:46px; }
+    #books-name .r { font-weight:700; font-size:28px; letter-spacing:.16em; color:var(--gold); text-transform:uppercase; margin-top:4px; }
+  </style>
+  <div id="root" data-composition-id="books" data-width="1080" data-height="1920" data-layout-allow-caption-zone>
+    <div id="books-panel"></div>
+      <div id="books-k" class="kicker" style="top:930px">Buku Cadangan</div>
+      <img id="books-img" src="assets/books.png" alt="Buku Wang Emas dan Misi Bebas Hutang" />
+      <div id="books-tags"><div id="books-t1" class="tag">Wang Emas</div><div id="books-t2" class="tag">Misi Bebas Hutang</div></div>
+      <div id="books-name"><div class="n">Tn Mohd Zulkifli Shafie</div><div class="r">Mentor Emas</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#books-panel', {opacity:0, y:300}, {opacity:1, y:0, duration:0.55, ease:'expo.out'}, 0.0);
+    tl.fromTo('#books-k', {opacity:0, y:20}, {opacity:1, y:0, duration:0.4, ease:'expo.out'}, 0.2);
+    tl.fromTo('#books-img', {opacity:0, y:220, scale:0.85, rotation:-4}, {opacity:1, y:0, scale:1, rotation:0, duration:0.8, ease:'expo.out'}, 0.3);
+    tl.fromTo('#books-t1', {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.4, ease:'back.out(1.8)'}, 4.2);
+    tl.fromTo('#books-t2', {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.4, ease:'back.out(1.8)'}, 5.4);
+    tl.fromTo('#books-name', {opacity:0, y:60}, {opacity:1, y:0, duration:0.5, ease:'expo.out'}, 7.0);
+    tl.to(['#books-panel','#books-k','#books-img','#books-tags','#books-name'], {opacity:0, y:80, duration:0.3, ease:'power3.in'}, 9.4);
+
+    window.__timelines["books"] = tl;
+  </script>
+</template>

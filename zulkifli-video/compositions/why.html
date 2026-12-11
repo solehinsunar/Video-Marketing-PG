@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; font-family:'Montserrat', sans-serif; color:var(--ink); }
+    .zone { position:absolute; left:130px; right:170px; top:300px; height:250px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+    .pill { display:inline-block; background:var(--panel); border-radius:22px; padding:14px 30px; box-shadow:0 10px 40px rgba(0,0,0,.45); }
+    .kicker { font-weight:700; font-size:34px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+    .big { font-weight:900; font-size:96px; line-height:1; text-transform:uppercase; letter-spacing:-.01em; text-shadow:0 6px 30px rgba(0,0,0,.55); }
+    .gold { color:var(--gold); }
+    .red { color:var(--red); }
+
+  </style>
+  <div id="root" data-composition-id="why" data-width="1080" data-height="1920" data-layout-allow-caption-zone>
+    <div class="zone"><div id="why-t" class="big gold" style="font-size:170px">KENAPA?</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#why-t', {opacity:0, scale:1.6, filter:'blur(14px)'}, {opacity:1, scale:1, filter:'blur(0px)', duration:0.28, ease:'expo.out'}, 0.02);
+    tl.to('#why-t', {opacity:0, scale:0.9, duration:0.15, ease:'power3.in'}, 0.78);
+
+    window.__timelines["why"] = tl;
+  </script>
+</template>
