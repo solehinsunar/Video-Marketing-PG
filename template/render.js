@@ -14,6 +14,7 @@ const fs = require("fs");
   page.on("console", (m) => console.log("[page]", m.text()));
   await page.goto("file://" + path.resolve(__dirname, "index.html") + "?render=1");
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => [...document.images].every((i) => i.complete));
 
   if (mode === "stills") {
     const stills = await page.evaluate(() => window.STILLS);

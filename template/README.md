@@ -13,8 +13,8 @@ Animasinya diselaraskan dengan `sampel-suara/voiceover-60s-inflasi-emas.mp3`.
 
 ## Cara edit
 Semua tetapan ada di bahagian **TETAPAN** dalam `index.html`:
-- `nama`: nama anda di penjuru kanan atas (sekarang "NAMA ANDA")
-- `foto`: letak fail PNG tanpa latar dalam folder `template/`, contohnya `"foto-saya.png"`
+- `nama`: nama anda di penjuru kanan atas (sekarang "Solehin Sunar")
+- `foto`: letak fail PNG tanpa latar dalam folder `template/`, sekarang `"foto-solehin.png"`
 - `scenes[].vo`: teks tajuk. `|` memisahkan frasa, `*perkataan*` diberi highlight kuning
 - `scenes[].start/end`: masa suara setiap babak (dari `sampel-suara/voiceover-60s-timing.txt`)
 
