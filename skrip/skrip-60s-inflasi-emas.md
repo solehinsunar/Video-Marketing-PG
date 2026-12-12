@@ -101,3 +101,24 @@
 - [ ] Pastikan kandungan ikut garis panduan pengiklanan dealer Public Gold
 - [ ] Penafian kelihatan jelas sekurang-kurangnya 3 saat
 - [ ] Jangan janji keuntungan atau pulangan tetap dalam komen atau DM
+
+## Kapsyen siap guna (3 pilihan)
+
+**A. Soalan (paling ringkas)**
+> RM1,000 dalam bank 10 tahun lepas, hari ni masih RM1,000. Tapi boleh beli apa? 🤔
+> Komen "EMAS" kalau nak tahu cara mula simpan emas ikut gram 👇
+
+**B. Tips**
+> Duit dalam bank tak hilang, tapi nilainya makin kecil sebab inflasi 📉
+> Mula simpan emas sikit-sikit setiap bulan, mula serendah RM100.
+> Komen "EMAS", saya kongsi caranya 👇
+
+**C. Ajak share**
+> Tag kawan yang masih simpan semua duit dalam bank 👀
+> Komen "EMAS" untuk tahu cara mula 👇
+
+Tambah di hujung setiap kapsyen:
+> *Harga emas boleh naik dan turun. Bukan nasihat kewangan.*
+
+**Hashtag:**
+#PublicGold #SimpanEmas #GAPPublicGold #Inflasi #KewanganPeribadi #CelikKewangan #TipsKewangan #SolehinSunar
