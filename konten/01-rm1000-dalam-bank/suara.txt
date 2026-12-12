@@ -1,0 +1,8 @@
+# Teks yang disebut oleh suara AI, satu babak satu baris:  id | teks
+# Tulis angka dalam perkataan supaya sebutan betul. id mesti sama dengan video.html
+hook | Seribu ringgit yang hang simpan dalam bank sepuluh tahun lepas. Hari ni, nilainya masih seribu ke?
+inflasi | Angka dalam akaun memang sama. Tapi kuasa belinya dah jatuh. Kalau inflasi purata tiga peratus setahun, seribu ringgit tu hari ni cuma boleh beli barang bernilai lebih kurang tujuh ratus empat puluh empat ringgit.
+emas | Sebab tu ramai simpan sebahagian duit dalam emas. Emas tak boleh dicetak sesuka hati macam duit kertas, dan sejak zaman berzaman, ia digunakan untuk menyimpan nilai.
+langkah | Tak perlu tunggu ada duit banyak. Dengan program GAP Public Gold. Satu, buka akaun. Dua, beli emas ikut gram, mula serendah seratus ringgit. Tiga, kumpul sikit-sikit setiap bulan, dan tukar kepada emas fizikal bila dah cukup gram.
+pengajaran | Ingat, emas ni simpanan jangka panjang. Harganya naik turun. Yang penting, mula awal, dan konsisten.
+cta | Nak tahu cara mula? Komen, emas. Saya bantu. Share pada kawan yang masih simpan semua duit dalam bank.

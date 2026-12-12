@@ -1,0 +1,100 @@
+/* =====================================================================
+   DESIGN 3: Infografik "nota kertas"
+   Kanvas 540×960 (dirender 2x jadi 1080×1920)
+   ===================================================================== */
+:root{
+  --bg:#F5F0E6; --ink:#141414; --gold:#F2B705; --goldsoft:#FFF0B3;
+  --red:#D62839; --green:#1F9D55; --grey:#BDB8AE; --muted:#6B665D;
+  --sans:"Inter Display","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  /* KAWASAN SELAMAT TikTok / IG Reels / FB Reels (unit kanvas 540×960; ×2 = piksel sebenar)
+     atas 136 (272px ≈ 14%: tab "For You", nama akaun, butang kamera)
+     bawah 200 (400px ≈ 21%: kapsyen, nama, muzik)
+     kanan 76 (152px: butang like/komen/share)
+     kiri 32 (64px) */
+  --st:136px; --sb:200px; --sl:32px; --sr:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#262626}
+body{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;font-family:var(--sans);color:var(--ink)}
+body.render{padding:0;gap:0;background:var(--bg)}
+body.render #controls{display:none}
+
+.paper{background-color:var(--bg);
+  background-image:linear-gradient(rgba(20,20,20,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.05) 1px,transparent 1px);
+  background-size:24px 24px}
+#wrap{position:relative}
+#frame{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;transform-origin:0 0}
+
+/* ---------- rangka video ---------- */
+#progress{position:absolute;top:var(--st);left:var(--sl);right:var(--sr);display:flex;gap:4px}
+#progress i{flex:1;height:3px;background:rgba(20,20,20,.14);border-radius:2px;overflow:hidden}
+#progress i b{display:block;height:100%;width:0;background:var(--ink)}
+#header{position:absolute;top:calc(var(--st) + 14px);left:var(--sl);right:var(--sr);display:flex;justify-content:space-between;align-items:flex-end;
+  font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding-bottom:7px;border-bottom:2px solid var(--ink)}
+#headline{position:absolute;top:calc(var(--st) + 54px);left:var(--sl);right:var(--sr);font-weight:800;font-size:31px;line-height:1.15;letter-spacing:-.012em}
+#headline span{display:inline-block;will-change:opacity,transform}
+.mk,#headline .mk{background:linear-gradient(transparent 56%,var(--gold) 56%,var(--gold) 94%,transparent 94%);padding:0 2px;margin:0 -2px}
+#stage{position:absolute;top:calc(var(--st) + 206px);bottom:var(--sb);left:var(--sl);right:var(--sr)}
+.scene{position:absolute;inset:0;display:none}
+
+/* ---------- komponen asas ---------- */
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  padding:6px 11px;border:2.5px solid var(--ink);background:var(--gold);box-shadow:3px 3px 0 var(--ink);border-radius:3px;white-space:nowrap}
+.chip.white{background:#fff}.chip.red{background:var(--red);color:#fff}.chip.green{background:var(--green);color:#fff}.chip.soft{background:var(--goldsoft)}
+.stamp{position:absolute;font:800 24px var(--mono);color:var(--red);border:3.5px solid var(--red);padding:4px 14px;
+  background:rgba(255,255,255,.88);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;border-radius:3px}
+.stamp.green{color:var(--green);border-color:var(--green)}
+.mono{font-family:var(--mono)}
+.lbl{font:700 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.foot{position:absolute;left:0;right:0;bottom:0;font:600 10.5px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.a,.s{opacity:0}
+
+/* baris buku akaun / resit */
+.pb-row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 4px;border-top:2px dashed #D8D3C8;margin-top:10px}
+.pb-row span{font:700 12px var(--mono);letter-spacing:.06em;color:var(--muted)}
+.pb-row b{font-weight:800;font-size:26px}
+/* bar perbandingan */
+.barrow{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 6px}
+.barrow b{font-weight:800;font-size:24px}
+.track{height:30px;border:3px solid var(--ink);border-radius:4px;background:#F3F1EC;overflow:hidden}
+.fill{height:100%;border-right:3px solid var(--ink)}
+/* dua kad bersebelahan */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.duo .card{height:270px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.duo h3{font-weight:800;font-size:21px;line-height:1.05}
+.duo p{font:600 12px var(--mono);color:var(--muted);margin-top:4px}
+.icon{height:100px;position:relative;display:flex;align-items:center;justify-content:center}
+.note{position:absolute;width:92px;height:48px;border:3px solid var(--ink);border-radius:4px;background:#D9E6D6}
+.note::after{content:"";position:absolute;left:34px;top:10px;width:22px;height:22px;border:2.5px solid var(--ink);border-radius:50%}
+/* senarai langkah bernombor */
+.step{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:12px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font:800 17px var(--sans);display:flex;align-items:center;justify-content:center}
+.step .t{flex:1}
+.step .t b{display:block;font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.01em}
+.step .t span{font:600 11.5px var(--mono);color:var(--muted)}
+/* penafian */
+.disc{border:2px dashed var(--red);color:var(--red);font:700 12px var(--mono);line-height:1.45;padding:10px 12px;background:rgba(255,255,255,.7)}
+/* butang CTA + foto */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:24px;padding:11px 18px;border:3px solid var(--ink);
+  background:var(--gold);box-shadow:5px 5px 0 var(--ink);border-radius:6px;white-space:nowrap}
+.btn.white{background:#fff}
+.photo{position:absolute;right:0;top:0;width:170px;height:210px;border:3px dashed var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;
+  text-align:center;font:700 12px var(--mono);color:var(--muted);background:rgba(255,255,255,.5);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.photo.has{border:3px solid var(--ink);background:var(--goldsoft);box-shadow:6px 6px 0 var(--ink)}
+.photo-name{position:absolute;right:0;top:224px;width:170px;text-align:center;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- semakan kawasan selamat (?safe=1) ---------- */
+.safe-ov{position:absolute;background:rgba(214,40,57,.28);border:1px dashed rgba(214,40,57,.9);z-index:99;pointer-events:none;
+  font:700 9px var(--mono);color:#7a0010;display:flex;align-items:center;justify-content:center;text-align:center;letter-spacing:.05em}
+
+/* ---------- kawalan pratonton ---------- */
+#controls{display:flex;gap:10px;align-items:center;color:#eee;font:13px system-ui,sans-serif;flex-wrap:wrap;justify-content:center;max-width:720px}
+#controls button,#controls label{font:600 13px system-ui,sans-serif;padding:6px 12px;border-radius:6px;border:1px solid #555;background:#333;color:#eee;cursor:pointer}
+#controls button:hover{background:#444}
+#controls input[type=range]{width:260px}
+#time{font-variant-numeric:tabular-nums;min-width:90px}

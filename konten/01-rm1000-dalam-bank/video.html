@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video · RM1,000 Dalam Bank (Design 3)</title>
+<link rel="stylesheet" href="../../templates/design-3/design3.css">
+</head>
+<body>
+<div id="wrap"><div id="frame" class="paper">
+  <div id="progress"></div>
+  <div id="header"><span id="lab"></span><span id="nama"></span></div>
+  <div id="headline"></div>
+  <div id="stage">
+
+    <!-- 1. HOOK -->
+    <div class="scene" data-id="hook">
+      <span class="chip a" data-in="0">Akaun simpanan</span>
+      <div class="card a" data-in="0.2" style="margin-top:18px;padding:16px 18px 18px">
+        <div class="lbl">Buku akaun · Baki</div>
+        <div class="pb-row a" data-in="0.45"><span>10 tahun lepas</span><b>RM1,000.00</b></div>
+        <div class="pb-row a" data-cue="hari"><span>Hari ini</span><b>RM1,000.00</b></div>
+      </div>
+      <div class="stamp s" data-cue="nilainya" data-rot="-7" style="left:100px;top:236px">Nilai sama?</div>
+    </div>
+
+    <!-- 2. INFLASI -->
+    <div class="scene" data-id="inflasi">
+      <div class="row">
+        <span class="chip white a" data-cue="sama">Angka sama ✓</span>
+        <span class="chip red a" data-cue="jatuh">Kuasa beli ↓</span>
+      </div>
+      <div class="card a" data-cue="kalau" style="margin-top:20px;padding:16px 18px 20px">
+        <div class="lbl">Kuasa beli · RM1,000 dalam bank</div>
+        <div class="barrow"><span class="lbl">Hari simpan</span><b>RM1,000</b></div>
+        <div class="track"><div class="fill" style="width:100%;background:var(--green)"></div></div>
+        <div class="barrow"><span class="lbl">10 tahun kemudian</span><b id="cnt">RM1,000</b></div>
+        <div class="track"><div class="fill" id="shrink" style="width:100%;background:var(--grey)"></div></div>
+      </div>
+      <div class="stamp s" data-cue="rm744" data-off="1.1" data-rot="-6" style="right:6px;top:292px">−26%</div>
+      <div class="foot a" data-cue="kalau">Andaian inflasi 3% setahun · contoh ilustrasi</div>
+    </div>
+
+    <!-- 3. KENAPA EMAS -->
+    <div class="scene" data-id="emas">
+      <div class="duo">
+        <div class="card a" data-in="0.15">
+          <div class="icon">
+            <svg viewBox="0 0 120 70" width="124"><path d="M22 10H98L114 60H6Z" fill="#F2B705" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 19H88" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/><text x="60" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#141414">999.9</text></svg>
+          </div>
+          <div><h3>EMAS</h3><p>bekalan terhad</p></div>
+          <span class="chip" style="align-self:flex-start">Terhad</span>
+        </div>
+        <div class="card a" data-cue="dicetak">
+          <div class="icon">
+            <div class="note a" data-cue="dicetak" data-off="0.15" style="left:8px;top:4px"></div>
+            <div class="note a" data-cue="dicetak" data-off="0.4" style="left:20px;top:16px"></div>
+            <div class="note a" data-cue="dicetak" data-off="0.65" style="left:32px;top:28px"></div>
+            <div class="note a" data-cue="dicetak" data-off="0.9" style="left:44px;top:40px"></div>
+          </div>
+          <div><h3>DUIT KERTAS</h3><p>boleh dicetak</p></div>
+          <span class="chip white" style="align-self:flex-start">Tak terhad</span>
+        </div>
+      </div>
+      <div class="stamp green s" data-cue="menyimpan" data-rot="-5" style="left:14px;top:296px">Simpan nilai ✓</div>
+    </div>
+
+    <!-- 4. 3 LANGKAH -->
+    <div class="scene" data-id="langkah">
+      <span class="chip a" data-cue="gap">Program GAP · Public Gold</span>
+      <div class="card step a" data-cue="satu" style="margin-top:16px">
+        <div class="num">1</div><div class="t"><b>Buka akaun</b><span>daftar sekali sahaja</span></div><span class="chip white">Mudah</span>
+      </div>
+      <div class="card step a" data-cue="dua">
+        <div class="num">2</div><div class="t"><b>Beli ikut gram</b><span>mula serendah RM100</span></div><span class="chip">RM100</span>
+      </div>
+      <div class="card step a" data-cue="tiga">
+        <div class="num">3</div><div class="t"><b>Kumpul &amp; tukar</b><span>jadi emas fizikal</span></div><span class="chip green">Fizikal</span>
+      </div>
+      <div class="row a" data-cue="kumpul" style="margin-top:18px;gap:16px">
+        <svg viewBox="0 0 90 110" width="72"><rect x="22" y="4" width="46" height="12" rx="2" fill="#141414"/><clipPath id="jc"><path d="M14 22H76V96Q76 104 68 104H22Q14 104 14 96Z"/></clipPath><rect id="jarfill" clip-path="url(#jc)" x="10" y="104" width="70" height="0" fill="#F2B705"/><path d="M14 22H76V96Q76 104 68 104H22Q14 104 14 96Z" fill="none" stroke="#141414" stroke-width="3.5"/></svg>
+        <div><div class="lbl">Sikit-sikit</div><div style="font-weight:800;font-size:22px">setiap bulan</div></div>
+      </div>
+    </div>
+
+    <!-- 5. PENGAJARAN -->
+    <div class="scene" data-id="pengajaran">
+      <div class="card a row" data-in="0.1" style="padding:14px 16px;gap:14px;flex-wrap:nowrap">
+        <svg viewBox="0 0 40 56" width="30"><path d="M6 4H34M6 52H34" stroke="#141414" stroke-width="4" stroke-linecap="round"/><path d="M9 7H31L20 28L31 49H9L20 28Z" fill="#FFF0B3" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M13 47H27L20 38Z" fill="#F2B705"/></svg>
+        <div><div class="lbl">Emas =</div><div style="font-weight:800;font-size:21px">Simpanan jangka panjang</div></div>
+      </div>
+      <div class="card a" data-cue="harganya" style="margin-top:16px;padding:14px 16px 10px;position:relative">
+        <div class="lbl">Harga emas</div>
+        <svg viewBox="0 0 400 90" width="100%" height="80" preserveAspectRatio="none"><path id="wave" pathLength="1" d="M0 58C30 20 50 22 70 46S110 82 140 52S190 12 220 40S270 76 300 46S350 22 400 40" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+        <span class="chip white" style="position:absolute;right:14px;top:10px">Naik turun</span>
+      </div>
+      <div class="row" style="margin-top:18px">
+        <span class="chip green a" data-cue="mula">Mula awal ✓</span>
+        <span class="chip green a" data-cue="konsisten">Konsisten ✓</span>
+      </div>
+      <div class="disc a" data-in="0.3" style="margin-top:18px">Harga emas boleh naik dan turun. Prestasi lalu bukan jaminan masa depan. Bukan nasihat kewangan.</div>
+    </div>
+
+    <!-- 6. CTA -->
+    <div class="scene" data-id="cta">
+      <div class="photo a" id="photo" data-in="0.1">FOTO ANDA</div>
+      <div class="photo-name a" id="photoName" data-in="0.25"></div>
+      <div style="padding-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:18px">
+        <div class="lbl a" data-in="0.2">Nak tahu cara mula?</div>
+        <div class="btn a" id="komen" data-cue="komen">
+          <svg viewBox="0 0 24 24" width="26"><path d="M4 5h16v11H9l-5 4z" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          Komen: EMAS
+        </div>
+        <div class="btn white a" data-cue="share">
+          <svg viewBox="0 0 24 24" width="22"><path d="M5 19L19 5M9 5H19V15" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Share
+        </div>
+        <div class="lbl a" data-cue="kawan" style="max-width:220px;line-height:1.5">pada kawan yang masih simpan semua duit dalam bank</div>
+      </div>
+      <div class="foot a" data-in="0.3">Bukan nasihat kewangan</div>
+    </div>
+
+  </div>
+</div></div>
+
+<div id="controls">
+  <button id="play">▶ Main</button>
+  <input type="range" id="seek" min="0" step="0.01" value="0">
+  <span id="time">0:00.0</span>
+  <span id="jumps"></span>
+  <button id="safeBtn">Kawasan selamat</button>
+  <audio id="vo" preload="auto"></audio>
+</div>
+
+<script src="timing.js"></script>
+<script>
+/* ===================== KONTEN (edit di sini) ===================== */
+window.CFG = {
+  nama: "Solehin Sunar",
+  foto: "../../aset/foto-solehin.png",
+  audio: "voiceover.mp3",
+  // | = pecah frasa tajuk, *perkataan* = highlight kuning. id mesti sama dengan suara.txt
+  scenes: [
+    {id:"hook", label:"Hook · Simpanan bank",
+     vo:"*RM1,000* yang hang simpan dalam bank *10 tahun* lepas. | Hari ni, nilainya masih *seribu* ke?"},
+    {id:"inflasi", label:"Inflasi · Kuasa beli",
+     vo:"Angka dalam akaun memang *sama.* | Tapi kuasa belinya dah *jatuh.* | Kalau inflasi purata *3%* setahun, | RM1,000 tu hari ni cuma boleh beli barang bernilai *±RM744.*"},
+    {id:"emas", label:"Kenapa emas",
+     vo:"Sebab tu ramai simpan sebahagian duit dalam *emas.* | Emas tak boleh *dicetak* sesuka hati macam duit kertas, | dan sejak zaman berzaman, ia digunakan untuk *menyimpan nilai.*"},
+    {id:"langkah", label:"Cara mula · 3 langkah",
+     vo:"Tak perlu tunggu ada duit banyak. | Dengan program *GAP Public Gold.* | *Satu,* buka akaun. | *Dua,* beli emas ikut gram, mula serendah *RM100.* | *Tiga,* kumpul sikit-sikit setiap bulan, | dan tukar kepada *emas fizikal* bila dah cukup gram."},
+    {id:"pengajaran", label:"Pengajaran",
+     vo:"Ingat, emas ni simpanan *jangka panjang.* | Harganya *naik turun.* | Yang penting, *mula awal,* dan *konsisten.*"},
+    {id:"cta", label:"Komen · Share",
+     vo:"Nak tahu cara mula? | *Komen \"EMAS\",* saya bantu. | *Share* pada kawan yang masih simpan semua duit dalam bank."},
+  ],
+  // panjang sebutan token angka (supaya teks selari dengan suara)
+  spoken: {"rm1000":14, "10":8, "3":13, "rm744":44, "rm100":14},
+};
+/* animasi khas babak */
+window.FX = {
+  inflasi(lt,el,s){
+    const {clamp,ease}=D3, a=cue(s,"kalau")+0.5, b=cue(s,"rm744")+0.9;
+    const v=1000-256*ease(clamp((lt-a)/(b-a)));
+    el.querySelector("#shrink").style.width=(v/10)+"%";
+    el.querySelector("#cnt").textContent="RM"+Math.round(v).toLocaleString("en-US");
+  },
+  langkah(lt,el,s){
+    const {clamp,ease}=D3, a=cue(s,"kumpul")+0.2, b=cue(s,"gram#2")+0.8;
+    const h=74*ease(clamp((lt-a)/(b-a)));
+    const r=el.querySelector("#jarfill");r.setAttribute("y",104-h);r.setAttribute("height",h);
+  },
+  pengajaran(lt,el,s){
+    const {clamp,ease}=D3, c=cue(s,"harganya")+0.2;
+    el.querySelector("#wave").style.strokeDashoffset=1-ease(clamp((lt-c)/1.6));
+  },
+  cta(lt,el,s){
+    const k=el.querySelector("#komen"),t0=k._t0+0.4;
+    if(lt>t0)k.style.transform=`scale(${1+0.04*Math.sin((lt-t0)*Math.PI*2*1.1)})`;
+  }
+};
+</script>
+<script src="../../templates/design-3/engine.js"></script>
+</body>
+</html>
